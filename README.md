@@ -7,6 +7,29 @@ TutorialUs works offline without an account or a hosted AI service.
 
 **1.0.0-rc4** · Android 10+ · ARM64 · Release candidate
 
+[Download the test APK](https://github.com/owenlim225/TutorialUs/releases/download/v1.0.0-rc4/TutorialUs-1.0.0-rc4-arm64.apk) · [Release notes and SHA-256](https://github.com/owenlim225/TutorialUs/releases/tag/v1.0.0-rc4)
+
+This preview uses a development signing key.
+Back up your projects before switching installations.
+
+## See how it works
+
+These screens come from the offline practice tour on Android.
+Try the controls with Star Dash before sharing your screen or enabling the microphone.
+
+| 1. Start in the library | 2. Practice timer controls | 3. Review a step |
+| --- | --- | --- |
+| ![Tour highlighting New recording](docs/screenshots/library.png) | ![Practice timer with Mark step, Screenshot, Mute mic, Pause and Stop](docs/screenshots/timer.png) | ![Star Dash timeline with three sample frames and an editable title](docs/screenshots/sample.png) |
+
+<details>
+<summary>Welcome, audio setup and Filipino help</summary>
+
+| Choose a language | Choose an audio source | Replay a chapter |
+| --- | --- | --- |
+| ![Welcome screen with Filipino language option](docs/screenshots/welcome.png) | ![Recording setup with the microphone selected](docs/screenshots/recording.png) | ![Filipino help and chapter list](docs/screenshots/filipino.png) |
+
+</details>
+
 ## Make a tutorial
 
 1. Open **Tutorial** beside Recordings to practice with the sample project in English or Filipino.
@@ -30,8 +53,35 @@ Extract the archive with its folder structure intact.
 For new recordings, bring the silent MP4 and the available audio tracks into your editor together.
 Use the timeline to plan cuts and detail insets for a reel or long-form video.
 
+For example, this illustrative excerpt from `timeline.json` marks a jump four seconds into a recording.
+An editor can display the earlier frame at 3.8 seconds to show the target before the jump.
+
+```json
+{
+  "timeUnit": "ms",
+  "steps": [
+    {
+      "frameId": "step-001",
+      "title": "Jump to the star",
+      "ms": 4000,
+      "freezeFrameMs": 3800
+    }
+  ]
+}
+```
+
 **Before sharing**, check the source files.
 Covering text in a reviewed screenshot leaves the original footage, clean frames, audio, and transcripts unchanged.
+
+## Languages and tools
+
+| Language | Role |
+| --- | --- |
+| [Java](app/src/main/java) | Android interface, recording, editing, exports and tests |
+| [C++](app/speech.cpp) | Native bridge to whisper.cpp for offline speech recognition |
+| [JavaScript](app/build.cjs) | Node.js scripts for build preparation and packaging |
+| [PowerShell](app/verify.ps1) | Development key setup and build verification |
+| [CMake](app/CMakeLists.txt) | Native library build configuration |
 
 ## Build locally
 
