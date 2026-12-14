@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.22)
+project(TutorialUs)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+# Keep whisper and ggml inside the JNI library even on the first configure.
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build dependencies as static libraries" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "")
+set(GGML_OPENMP OFF CACHE BOOL "")
+set(GGML_CPU_ARM_ARCH "armv8-a" CACHE STRING "")
+set(WHISPER_BUILD_TESTS OFF CACHE BOOL "")
+set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "")
+set(WHISPER_BUILD_SERVER OFF CACHE BOOL "")
+add_subdirectory(build/whisper.cpp-1.8.3)
+add_library(tutorialus SHARED speech.cpp)
+target_link_libraries(tutorialus whisper android log)
+target_link_options(tutorialus PRIVATE "-Wl,-z,max-page-size=16384")
+
+target_link_libraries(tutorialus c++_static c++abi)

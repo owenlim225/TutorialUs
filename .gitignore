@@ -1,0 +1,52 @@
+# Android and native build outputs
+build/
+.gradle/
+.cxx/
+.externalNativeBuild/
+local.properties
+*.apk
+*.apks
+*.aab
+*.idsig
+*.aar
+*.dex
+*.class
+*.so
+*.jar
+*.bin
+*.traineddata
+
+# Local credentials and signing material
+.env
+.env.*
+*.env
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+service-account*.json
+
+# Recordings, reports and exported projects
+recordings/
+exports/
+session-*/
+*.zip
+*.mp4
+*.m4a
+*.wav
+*.mp3
+*.log
+*.hprof
+
+# Local tools
+.idea/
+.vscode/
+*.iml
+node_modules/
+Thumbs.db
+.DS_Store

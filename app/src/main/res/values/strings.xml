@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">TutorialUs</string>
+    <string name="practice_sound">Audio · Game audio</string>
+    <string name="practice_game">Star Dash</string>
+    <string name="practice_path">Downloads / TutorialUs</string>
+    <string name="practice_mark">Mark step</string>
+    <string name="practice_count">Mark step · %1$d</string>
+    <string name="practice_caption">%1$s · %2$s</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="position">%1$s / %2$s</string>
+    <string name="timer">%1$s %2$s · %3$d</string>
+    <string name="reading">Reading text on this device…</string>
+    <string name="missing_label">No readable label. Enter a title manually.</string>
+    <string name="review_label">Check the suggested label before saving.</string>
+    <string name="tap">Tap %1$s</string>
+    <string name="manual_label">Enter the label manually.</string>
+    <string name="crop_hint">Drag a rectangle to crop.</string>
+    <style name="TutorialUs" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FFCA43</item>
+        <item name="android:windowBackground">#101216</item>
+        <item name="android:colorBackground">#101216</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
